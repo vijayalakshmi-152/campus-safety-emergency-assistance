@@ -1,0 +1,1406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Safety & Emergency Assistance System</title>
+
+    <style>
+        /* GENERAL SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --red: #d62828;
+            --dark-red: #a4161a;
+            --navy: #10243e;
+            --blue: #174a78;
+            --light: #f5f7fb;
+            --white: #ffffff;
+            --text: #273449;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16865c;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background: var(--white);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: var(--red);
+            color: white;
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo h2 {
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--navy);
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        .nav-sos {
+            background: var(--red);
+            color: white;
+            padding: 10px 17px;
+            border-radius: 7px;
+        }
+
+        .nav-sos:hover {
+            background: var(--dark-red);
+            color: white;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(120deg, #10243e, #174a78);
+            color: white;
+            padding: 85px 7%;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.13);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 53px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ff7777;
+        }
+
+        .hero p {
+            color: #d9e5f3;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 13px 21px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--navy);
+        }
+
+        .btn-white:hover {
+            background: #e8edf5;
+        }
+
+        .hero-card {
+            background: white;
+            color: var(--navy);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .hero-card .shield {
+            font-size: 65px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .hero-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* PROTOTYPE NOTICE */
+        .notice {
+            margin: 25px 7% 0;
+            background: #fff4e5;
+            color: #855000;
+            border-left: 5px solid #e5a000;
+            padding: 15px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        /* COMMON SECTION */
+        section {
+            padding: 75px 7%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading .small-title {
+            color: var(--red);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            color: var(--navy);
+            margin: 8px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* QUICK ACCESS CARDS */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .quick-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .quick-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .quick-card h3 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .quick-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .quick-card a {
+            color: var(--red);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* SOS SECTION */
+        #sos {
+            background: #fff0f0;
+        }
+
+        .sos-container {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .sos-container h3 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .sos-container p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .sos-button {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 9px solid #ffe0e0;
+            background: var(--red);
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            margin: 28px auto;
+            box-shadow: 0 8px 20px rgba(214,40,40,0.25);
+            animation: sos-pulse 2s infinite;
+        }
+
+        .sos-button:hover {
+            background: var(--dark-red);
+            transform: scale(1.04);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--blue);
+        }
+
+        .sos-form {
+            max-width: 450px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .sos-form label,
+        .report-form label {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .location-text {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            color: var(--muted);
+        }
+
+        /* REPORT FORM */
+        .report-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .report-info {
+            background: var(--navy);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .report-info h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .report-info p {
+            color: #d7e3ef;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .report-info ul {
+            list-style: none;
+        }
+
+        .report-info li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ffffff25;
+            font-size: 13px;
+        }
+
+        .report-form {
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .report-form h3 {
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* CONTACT CARDS */
+        #contacts {
+            background: #eef3f9;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid var(--blue);
+            text-align: center;
+        }
+
+        .contact-card .contact-icon {
+            font-size: 35px;
+        }
+
+        .contact-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .contact-number {
+            color: var(--red);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* CAMPUS MAP */
+        .map-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .map-notice {
+            background: #fff4e5;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            color: #855000;
+            margin-bottom: 25px;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .map-place {
+            border: 1px dashed #9db0c5;
+            background: #f5f8fc;
+            border-radius: 10px;
+            padding: 25px 10px;
+            text-align: center;
+        }
+
+        .map-place span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .map-place h4 {
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .map-place p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* ALERTS */
+        #alerts {
+            background: #eef3f9;
+        }
+
+        .alert-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .alert-card {
+            background: white;
+            border-left: 5px solid var(--blue);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .alert-card h3 {
+            color: var(--navy);
+            font-size: 16px;
+        }
+
+        .alert-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .alert-tag {
+            display: inline-block;
+            margin-top: 7px;
+            background: #e5f1ff;
+            color: var(--blue);
+            padding: 4px 9px;
+            font-size: 11px;
+            border-radius: 20px;
+        }
+
+        .empty-alert {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            border-radius: 10px;
+        }
+
+        /* ABOUT */
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .step {
+            background: white;
+            padding: 20px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .step strong {
+            display: block;
+            color: var(--red);
+            font-size: 25px;
+        }
+
+        .step span {
+            font-size: 13px;
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer h3 {
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #c7d5e5;
+            margin: 5px 0;
+        }
+
+        /* POPUP MESSAGE */
+        .message {
+            display: none;
+            padding: 13px;
+            margin-top: 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .success {
+            display: block;
+            background: #e6f7ef;
+            color: #11633f;
+            border: 1px solid #b9e8cf;
+        }
+
+        .error {
+            display: block;
+            background: #fff0f0;
+            color: #a4161a;
+            border: 1px solid #ffcaca;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 950px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                max-width: 450px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .quick-grid,
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 13px 5%;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .quick-grid,
+            .contact-grid,
+            .report-container,
+            .map-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .sos-container {
+                padding: 30px 15px;
+            }
+
+            .notice {
+                margin-left: 6%;
+                margin-right: 6%;
+            }
+        }
+        .campus-photo {
+    width: 100%;
+    max-width: 950px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    margin: 25px auto;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+.image-caption {
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.campus-photo:hover {
+    transform: scale(1.02);
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <div>
+                <h2>Campus Safety</h2>
+                <p>RMK Engineering College</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#sos">Emergency SOS</a>
+            <a href="#report">Report</a>
+            <a href="#contacts">Contacts</a>
+            <a href="#map">Safety Map</a>
+            <a href="#alerts">Alerts</a>
+            <a href="#sos" class="nav-sos">SOS</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <main>
+    <section class="hero" id="home">
+
+        <div>
+            <span class="hero-label">RMK Engineering College</span>
+
+            <h1>
+                Your Safety,<br>
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                A Campus Safety and Emergency Assistance System
+                designed to help students, faculty members and
+                visitors access emergency assistance, report
+                incidents and find important safety information.
+            </p>
+<img src="rmk-campus.jpg"
+     alt="RMK Engineering College Campus"
+     class="campus-photo">
+     <p class="image-caption">
+    Welcome to RMK Engineering College
+</p>
+            <div class="hero-buttons">
+                <a href="#sos" class="btn btn-red">Request Emergency Help</a>
+                <a href="#contacts" class="btn btn-white">Emergency Contacts</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="shield">🛡️</div>
+            <h3>Safety & Assistance</h3>
+            <p>
+                Quick access to emergency reporting,
+                safety information and assistance resources.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="notice">
+        <strong>Prototype notice:</strong>
+        This website is an academic demonstration.
+        It does not provide live emergency response or contact
+        campus authorities.
+    </div>
+
+    <!-- QUICK ACCESS -->
+    <section id="services">
+
+        <div class="section-heading">
+            <span class="small-title">Quick Access</span>
+            <h2>Safety Services</h2>
+            <p>Find the assistance feature you need.</p>
+        </div>
+
+        <div class="quick-grid">
+
+            <div class="quick-card">
+                <div class="quick-icon">🚨</div>
+                <h3>Emergency SOS</h3>
+                <p>Open the SOS demonstration and request assistance.</p>
+                <a href="#sos">Open SOS →</a>
+            </div>
+
+            <div class="quick-card">
+                <div class="quick-icon">📝</div>
+                <h3>Report an Emergency</h3>
+                <p>Submit a sample report about an emergency situation.</p>
+                <a href="#report">Submit Report →</a>
+            </div>
+
+            <div class="quick-card">
+                <div class="quick-icon">📞</div>
+                <h3>Emergency Contacts</h3>
+                <p>View the emergency contact directory.</p>
+                <a href="#contacts">View Contacts →</a>
+            </div>
+
+            <div class="quick-card">
+                <div class="quick-icon">📍</div>
+                <h3>Campus Safety Map</h3>
+                <p>View the safety facility categories.</p>
+                <a href="#map">View Map Information →</a>
+            </div>
+
+            <div class="quick-card">
+                <div class="quick-icon">🔔</div>
+                <h3>Emergency Alerts</h3>
+                <p>View sample alerts and request status messages.</p>
+                <a href="#alerts">View Alerts →</a>
+            </div>
+
+            <div class="quick-card">
+                <div class="quick-icon">🩺</div>
+                <h3>First-Aid Information</h3>
+                <p>Find information about first-aid assistance facilities.</p>
+                <a href="#map">View Facilities →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EMERGENCY SOS -->
+    <section id="sos">
+
+        <div class="section-heading">
+            <span class="small-title">Emergency Assistance</span>
+            <h2>Emergency SOS</h2>
+            <p>Demonstration of a quick emergency assistance request.</p>
+        </div>
+
+        <div class="sos-container">
+
+            <h3>Need Emergency Assistance?</h3>
+            <p>Select an emergency type before submitting the demo request.</p>
+
+            <button class="sos-button" onclick="sendSOS()">
+                SOS
+            </button>
+
+            <div class="sos-form">
+
+                <label for="sosType">Emergency Type</label>
+
+                <select id="sosType" class="form-control">
+                    <option value="">Select Emergency Type</option>
+                    <option>Medical Emergency</option>
+                    <option>Fire Accident</option>
+                    <option>Security Issue</option>
+                    <option>Other Emergency</option>
+                </select>
+
+                <label>Location (Optional)</label>
+
+                <div class="location-text" id="locationText">
+                    Location has not been shared.
+                </div>
+
+                <button class="btn btn-white"
+                    style="border:1px solid #ccc; width:100%;"
+                    onclick="getLocation()">
+                    📍 Share My Location
+                </button>
+
+                <div id="sosMessage" class="message"></div>
+
+                <p style="margin-top:15px; font-size:11px;">
+                    Demo only. This action will not contact emergency responders.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORT EMERGENCY -->
+    <section id="report">
+
+        <div class="section-heading">
+            <span class="small-title">Incident Reporting</span>
+            <h2>Report an Emergency</h2>
+            <p>Enter the details of a sample emergency incident.</p>
+        </div>
+
+        <div class="report-container">
+
+            <div class="report-info">
+
+                <h3>Report Quickly</h3>
+
+                <p>
+                    The reporting interface helps users describe
+                    an incident and identify the type of assistance needed.
+                </p>
+
+                <ul>
+                    <li>✓ Medical emergencies</li>
+                    <li>✓ Fire accidents</li>
+                    <li>✓ Security issues</li>
+                    <li>✓ Other emergency situations</li>
+                    <li>✓ Incident description</li>
+                </ul>
+
+            </div>
+
+            <form class="report-form" id="reportForm">
+
+                <h3>Emergency Report Form</h3>
+
+                <label for="userName">Your Name</label>
+                <input class="form-control" type="text"
+                    id="userName" placeholder="Enter your name" required>
+
+                <label for="emergencyType">Emergency Type</label>
+                <select class="form-control" id="emergencyType" required>
+                    <option value="">Choose emergency type</option>
+                    <option>Medical Emergency</option>
+                    <option>Fire Accident</option>
+                    <option>Security Issue</option>
+                    <option>Other Emergency</option>
+                </select>
+
+                <label for="incidentLocation">Incident Location</label>
+                <input class="form-control" type="text"
+                    id="incidentLocation"
+                    placeholder="Enter the location" required>
+
+                <label for="description">Description</label>
+                <textarea class="form-control"
+                    id="description"
+                    placeholder="Describe the incident..."
+                    required></textarea>
+
+                <button type="submit" class="btn btn-red">
+                    Submit Demo Report
+                </button>
+
+                <div id="reportMessage" class="message"></div>
+
+                <p style="font-size:11px; margin-top:12px; color:#64748b;">
+                    Reports are stored only in this browser for demonstration.
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- EMERGENCY CONTACTS -->
+    <section id="contacts">
+
+        <div class="section-heading">
+            <span class="small-title">Important Information</span>
+            <h2>Emergency Contacts</h2>
+            <p>Contact directory for important campus assistance services.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <div class="contact-icon">🛡️</div>
+                <h3>Campus Security</h3>
+                <p>For campus safety and security assistance.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🩺</div>
+                <h3>Medical Assistance</h3>
+                <p>For medical assistance and first-aid support.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🔥</div>
+                <h3>Fire Emergency</h3>
+                <p>For fire-related emergency assistance.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🚑</div>
+                <h3>Ambulance</h3>
+                <p>For ambulance and medical transport assistance.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🏢</div>
+                <h3>College Administration</h3>
+                <p>For administrative assistance and information.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">☎️</div>
+                <h3>Security Hotline</h3>
+                <p>Direct campus security contact information.</p>
+                <div class="contact-number">Number to be verified</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAMPUS SAFETY MAP -->
+    <section id="map">
+
+        <div class="section-heading">
+            <span class="small-title">Safety Facilities</span>
+            <h2>Campus Safety Map</h2>
+            <p>Important safety facilities to identify within the campus.</p>
+        </div>
+
+        <div class="map-container">
+
+            <div class="map-notice">
+                <strong>Illustrative layout:</strong>
+                These are facility categories, not verified RMK locations.
+                Actual positions must be added using an approved campus map.
+            </div>
+
+            <div class="map-grid">
+
+                <div class="map-place">
+                    <span>🛡️</span>
+                    <h4>Security Office</h4>
+                    <p>Verified location to be added</p>
+                </div>
+
+                <div class="map-place">
+                    <span>🩺</span>
+                    <h4>First-Aid Centre</h4>
+                    <p>Verified location to be added</p>
+                </div>
+
+                <div class="map-place">
+                    <span>🚪</span>
+                    <h4>Emergency Exits</h4>
+                    <p>Verified locations to be added</p>
+                </div>
+
+                <div class="map-place">
+                    <span>🧯</span>
+                    <h4>Fire Extinguishers</h4>
+                    <p>Verified locations to be added</p>
+                </div>
+
+                <div class="map-place">
+                    <span>📍</span>
+                    <h4>Assembly Points</h4>
+                    <p>Verified locations to be added</p>
+                </div>
+
+                <div class="map-place">
+                    <span>⚕️</span>
+                    <h4>Medical Support</h4>
+                    <p>Verified location to be added</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EMERGENCY ALERTS -->
+    <section id="alerts">
+
+        <div class="section-heading">
+            <span class="small-title">Notifications</span>
+            <h2>Emergency Alerts & Updates</h2>
+            <p>Sample alerts and local demonstration request updates.</p>
+        </div>
+
+        <div class="alert-list" id="alertList">
+
+            <div class="alert-card">
+                <div style="font-size:27px;">ℹ️</div>
+                <div>
+                    <h3>Welcome to Campus Safety</h3>
+                    <p>
+                        This section displays sample safety information.
+                        No live campus alerts are currently connected.
+                    </p>
+                    <span class="alert-tag">Information</span>
+                </div>
+            </div>
+
+            <div class="alert-card">
+                <div style="font-size:27px;">🩺</div>
+                <div>
+                    <h3>First-Aid Awareness</h3>
+                    <p>
+                        Identify the verified first-aid support location
+                        and campus emergency procedures.
+                    </p>
+                    <span class="alert-tag">Safety Reminder</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+
+        <div class="section-heading">
+            <span class="small-title">About the Project</span>
+            <h2>Campus Safety & Emergency Assistance System</h2>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                The proposed system aims to provide a simple and
+                user-friendly platform for students, faculty members,
+                staff and visitors to access campus safety information,
+                report emergencies and request assistance.
+            </p>
+
+            <p>
+                The prototype brings together emergency SOS,
+                incident reporting, location sharing, emergency
+                contacts, safety facilities and emergency updates.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <strong>01</strong>
+                    <span>Report Emergency</span>
+                </div>
+
+                <div class="step">
+                    <strong>02</strong>
+                    <span>Share Location</span>
+                </div>
+
+                <div class="step">
+                    <strong>03</strong>
+                    <span>Alert Responders</span>
+                </div>
+
+                <div class="step">
+                    <strong>04</strong>
+                    <span>Receive Assistance</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>Campus Safety & Emergency Assistance System</h3>
+
+        <p>RMK Engineering College</p>
+
+        <p>Designed as an academic frontend prototype.</p>
+
+        <p style="margin-top:15px;">
+            © 2026 Campus Safety Project. All rights reserved.
+        </p>
+
+        <p>
+            Prototype only — not a live emergency response service.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // DISPLAY A MESSAGE
+        function showMessage(elementId, message, type) {
+
+            const element = document.getElementById(elementId);
+
+            element.textContent = message;
+            element.className = "message " + type;
+        }
+
+        // SOS DEMONSTRATION
+        function sendSOS() {
+
+            const emergencyType =
+                document.getElementById("sosType").value;
+
+            if (!emergencyType) {
+
+                showMessage(
+                    "sosMessage",
+                    "Please select an emergency type first.",
+                    "error"
+                );
+
+                return;
+            }
+
+            const demoRequest = {
+                type: emergencyType,
+                time: new Date().toLocaleString(),
+                status: "Demo request created"
+            };
+
+            localStorage.setItem(
+                "demoSOSRequest",
+                JSON.stringify(demoRequest)
+            );
+
+            showMessage(
+                "sosMessage",
+                "Demo SOS request created successfully. No real alert was sent.",
+                "success"
+            );
+
+            addDemoAlert("SOS Demo Request", emergencyType);
+        }
+
+        // OPTIONAL LOCATION PERMISSION
+        function getLocation() {
+
+            const locationText =
+                document.getElementById("locationText");
+
+            if (!navigator.geolocation) {
+
+                locationText.textContent =
+                    "Location is not supported by this browser.";
+
+                return;
+            }
+
+            locationText.textContent =
+                "Waiting for location permission...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    locationText.textContent =
+                        "Latitude: " +
+                        position.coords.latitude.toFixed(5) +
+                        " | Longitude: " +
+                        position.coords.longitude.toFixed(5);
+
+                },
+
+                function() {
+
+                    locationText.textContent =
+                        "Location permission was not granted or location is unavailable.";
+
+                }
+            );
+        }
+
+        // REPORT FORM
+        document.getElementById("reportForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("userName").value.trim();
+
+                const type =
+                    document.getElementById("emergencyType").value;
+
+                const location =
+                    document.getElementById("incidentLocation").value.trim();
+
+                const description =
+                    document.getElementById("description").value.trim();
+
+                if (!name || !type || !location || !description) {
+
+                    showMessage(
+                        "reportMessage",
+                        "Please complete all the required fields.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                const report = {
+                    name: name,
+                    type: type,
+                    location: location,
+                    description: description,
+                    time: new Date().toLocaleString(),
+                    status: "Demo report submitted"
+                };
+
+                let reports = JSON.parse(
+                    localStorage.getItem("demoReports") || "[]"
+                );
+
+                reports.push(report);
+
+                localStorage.setItem(
+                    "demoReports",
+                    JSON.stringify(reports)
+                );
+
+                showMessage(
+                    "reportMessage",
+                    "Your demo report has been saved in this browser. No authorities were notified.",
+                    "success"
+                );
+
+                addDemoAlert("New Demo Report", type);
+
+                this.reset();
+
+            });
+
+        // ADD A LOCAL DEMONSTRATION ALERT
+        function addDemoAlert(title, details) {
+
+            const alertList =
+                document.getElementById("alertList");
+
+            const card = document.createElement("div");
+
+            card.className = "alert-card";
+
+            const icon = document.createElement("div");
+            icon.style.fontSize = "27px";
+            icon.textContent = "🔔";
+
+            const content = document.createElement("div");
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent =
+                details + " — Local browser demonstration only.";
+
+            const tag = document.createElement("span");
+            tag.className = "alert-tag";
+            tag.textContent = "Demo Update";
+
+            content.appendChild(heading);
+            content.appendChild(paragraph);
+            content.appendChild(tag);
+
+            card.appendChild(icon);
+            card.appendChild(content);
+
+            alertList.prepend(card);
+        }
+
+    </script>
+
+</body>
+</html>
